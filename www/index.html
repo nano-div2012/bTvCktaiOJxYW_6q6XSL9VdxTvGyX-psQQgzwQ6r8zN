@@ -1,11 +1,53 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
-</head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
-</body>
-</html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1e"><link rel="manifest" href="manifest.json">
+<title>Rehan V8</title><link rel="stylesheet" href="style.css"></head><body>
+<svg style="display:none"><symbol id="sh" viewBox="0 0 64 64"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe9ff"/></linearGradient></defs><path d="M32 4 8 13v17c0 15 10 25 24 30 14-5 24-15 24-30V13z" fill="url(#sg)"/><path d="m22 32 7 7 14-15" fill="none" stroke="#5b46d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div id="bg"></div>
+
+<section id="login" class="scr on"><div class="bn lg" data-k="lg"></div>
+<h1>Rehan V8</h1><p class="sub">Login aman · data tersimpan otomatis</p>
+<div class="card"><input id="nm" placeholder="Nama"><input id="em" type="email" placeholder="Email (opsional)">
+<button class="btn" onclick="loginLocal()">Masuk</button></div>
+<button class="btn w" onclick="loginGoogle()">Masuk dengan Google</button>
+<button class="btn g" onclick="guest()">Mode Tamu · langsung main</button></section>
+
+<section id="home" class="scr"><div class="row"><div class="av" id="av"></div><div><b id="hi"></b><div class="ver">Rehan V8 · Update V2</div></div><button class="btn g" style="width:auto;margin:0 0 0 auto;padding:10px 14px" onclick="logout()">Keluar</button></div><div id="hm" style="margin-top:14px"></div></section>
+
+<section id="tt" class="scr"><button class="back" onclick="go('home')">← Kembali</button><div class="bn" data-k="tt"></div><h1>Download TikTok</h1>
+<div class="card"><input id="tu" placeholder="Tempel link TikTok di sini">
+<div class="grid"><select id="tf"><option value="mp4">MP4 (video)</option><option value="mp3">MP3 (audio)</option></select>
+<select id="tq"><option value="hd">HD</option><option value="sd">Standar</option></select></div>
+<button class="btn" id="tb" onclick="tik()">Ambil & Download</button></div>
+<div id="tr"></div><p class="sub">Kualitas mengikuti video asli, fps tidak bisa dipaksa naik.</p></section>
+
+<section id="mu" class="scr"><button class="back" onclick="go('home')">← Kembali</button><div class="bn" data-k="mu"></div><h1>Musik Tren 2026</h1>
+<p class="sub" id="ms">Memuat...</p>
+<div class="row"><input id="mq" placeholder="Cari lagu / artis" onkeydown="if(event.key=='Enter')msearch()"><button class="btn" style="width:auto;padding:13px 18px" onclick="msearch()">Cari</button></div>
+<div id="ml"></div></section>
+
+<section id="ai" class="scr"><button class="back" onclick="go('home')">← Kembali</button><div class="bn" data-k="ai"></div><h1>Susunan AI</h1><p class="sub" id="ac"></p>
+<input id="aq" placeholder="Cari AI..." oninput="rai()"><div class="chips" id="ach"></div>
+<div class="row" style="margin:6px 0"><button class="btn g" onclick="aiUpd()">Update daftar</button><button class="btn g" onclick="$('aa').classList.toggle('on')">+ Tambah AI</button></div>
+<div class="card hid" id="aa"><input id="an" placeholder="Nama AI"><input id="au" placeholder="Link (contoh: https://...)"><button class="btn" onclick="aiAdd()">Simpan</button></div>
+<div id="al"></div></section>
+
+<section id="mc" class="scr"><button class="back" onclick="go('home')">← Kembali</button><div class="bn" data-k="mc"></div>
+<h1 class="mcT">MINECRAFT</h1><p class="sub">Download Lengkap V2 · Full Terbaru</p><div id="mm"></div></section>
+
+<section id="fl" class="scr"><button class="back" onclick="go('home')">← Kembali</button><div class="bn" data-k="fl"></div><h1>Apl Atas Layar</h1>
+<p class="sub">Buka beberapa aplikasi melayang sekaligus, geser & ubah ukuran seperti di laptop</p>
+<div class="card"><b>Izin</b><div id="pm"></div></div>
+<div class="card"><b>Aplikasi</b><div class="chips" id="fa" style="flex-wrap:wrap"></div>
+<input id="fn" placeholder="Nama aplikasi"><input id="fu" placeholder="Link aplikasi / web"><button class="btn" onclick="appAdd()">Tambah Aplikasi</button>
+<button class="btn g" onclick="document.querySelectorAll('.fw').forEach(w=>w.remove())">Tutup semua jendela</button></div></section>
+
+<section id="st" class="scr"><button class="back" onclick="go('home')">← Kembali</button><div class="bn" data-k="st"></div><h1>Pengaturan</h1>
+<div class="card"><b>Wallpaper</b><div class="grid3" id="sw"></div><input type="file" id="sf" accept="image/*"></div>
+<div class="card"><b>Warna Tema</b><div class="row" id="sa" style="margin-top:10px"></div></div>
+<button class="btn g" onclick="S={wp:0,ac:0};W('rv8_set',S);applySet();toast('Dikembalikan')">Reset tampilan</button></section>
+
+<div id="pl"><div class="row"><img id="pc"><div style="min-width:0;flex:1"><b id="pt" class="ell"></b><div class="ver ell" id="pa"></div></div>
+<button class="ib" id="pp0"></button><button class="ib" id="pp1"></button><button class="ib" id="pp2"></button></div><input type="range" id="pr" value="0" max="100" style="margin:6px 0 0"></div>
+<div id="toast"></div><script src="app.js"></script></body></html>
